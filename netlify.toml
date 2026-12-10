@@ -132,3 +132,16 @@
   from = "/fr/*"
   to = "/en/"
   status = 301
+
+# ── Renamed post (Dec 2026) ────────────────────────────────────────────
+# "Nicht beim Modell anfangen" became "Don't automate the mess".
+
+[[redirects]]
+  from = "/de/blog/nicht-beim-modell-anfangen/"
+  to = "/de/blog/dont-automate-the-mess/"
+  status = 301
+
+[[redirects]]
+  from = "/en/blog/dont-start-with-the-model/"
+  to = "/en/blog/dont-automate-the-mess/"
+  status = 301

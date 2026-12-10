@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 500" width="760" height="500" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Drei Fragen sortieren jeden Schritt in einen von vier Töpfen: streichen, Code, Mensch oder Agent">
-  <title>Drei Fragen sortieren jeden Schritt in einen von vier Töpfen: streichen, Code, Mensch oder Agent</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 500" width="760" height="500" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Drei Fragen ordnen jeden Schritt in eine von vier Kategorien: streichen, Regel, Agent oder Mensch">
+  <title>Drei Fragen ordnen jeden Schritt in eine von vier Kategorien: streichen, Regel, Agent oder Mensch</title>
   <rect width="760" height="500" rx="12" fill="#F3EBDD"/>
   <defs>
     <marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
@@ -7,7 +7,7 @@
     </marker>
   </defs>
   <rect x="40" y="24" width="260" height="44" rx="22" fill="#EADFCB" stroke="#5E6B66" stroke-width="1.5"/>
-  <text x="170" y="51" font-size="15" text-anchor="middle" fill="#1F3B3D">Ein Schritt im echten Ablauf</text>
+  <text x="170" y="51" font-size="15" text-anchor="middle" fill="#1F3B3D">Ein Schritt im echten Prozess</text>
   <g fill="#F3EBDD" stroke="#5E6B66" stroke-width="1.5">
     <rect x="40" y="106" width="260" height="56" rx="6"/>
     <rect x="40" y="206" width="260" height="56" rx="6"/>
@@ -15,24 +15,24 @@
   </g>
   <g font-size="15" text-anchor="middle" fill="#1F3B3D">
     <text x="170" y="139">Braucht es den Schritt?</text>
-    <text x="170" y="239">Folgt er festen Regeln?</text>
+    <text x="170" y="239">Folgt er fester Logik?</text>
     <text x="170" y="330">Wird hier entschieden</text>
     <text x="170" y="349">oder freigegeben?</text>
   </g>
   <rect x="420" y="102" width="300" height="64" rx="10" fill="#EADFCB" stroke="#9A9384" stroke-width="1.5" stroke-dasharray="5 4"/>
   <rect x="420" y="202" width="300" height="64" rx="10" fill="#F3EBDD" stroke="#1F3B3D" stroke-width="1.5"/>
-  <rect x="420" y="302" width="300" height="64" rx="10" fill="#F6D9CF" stroke="#E8735A" stroke-width="1.5"/>
-  <rect x="420" y="402" width="300" height="72" rx="10" fill="#D5E4E0" stroke="#2F6F6D" stroke-width="1.5"/>
+  <rect x="420" y="298" width="300" height="72" rx="10" fill="#D5E4E0" stroke="#2F6F6D" stroke-width="1.5"/>
+  <rect x="420" y="406" width="300" height="64" rx="10" fill="#F6D9CF" stroke="#E8735A" stroke-width="1.5"/>
   <g fill="#1F3B3D">
     <text x="436" y="128" font-size="16" font-weight="bold">Streichen</text>
-    <text x="436" y="150" font-size="13" fill="#5E6B66">Nacharbeit, doppelte Abstimmung</text>
-    <text x="436" y="228" font-size="16" font-weight="bold">Code</text>
-    <text x="436" y="250" font-size="13" fill="#5E6B66">Regeln, Grenzen, Berechnungen</text>
-    <text x="436" y="328" font-size="16" font-weight="bold">Mensch</text>
-    <text x="436" y="350" font-size="13" fill="#5E6B66">freigeben, verhandeln, verantworten</text>
-    <text x="436" y="428" font-size="16" font-weight="bold">Agent</text>
-    <text x="436" y="448" font-size="13" fill="#5E6B66">einordnen, suchen, Entwurf vorbereiten.</text>
-    <text x="436" y="465" font-size="13" fill="#5E6B66">Bereitet vor und hört dann auf.</text>
+    <text x="436" y="150" font-size="13" fill="#5E6B66">Nacharbeit, doppelte Prüfung</text>
+    <text x="436" y="228" font-size="16" font-weight="bold">Regel</text>
+    <text x="436" y="250" font-size="13" fill="#5E6B66">feste Logik, kein Ermessen</text>
+    <text x="436" y="324" font-size="16" font-weight="bold">Agent</text>
+    <text x="436" y="344" font-size="13" fill="#5E6B66">lesen, prüfen, zusammenstellen.</text>
+    <text x="436" y="361" font-size="13" fill="#5E6B66">Bereitet vor, dann Stopp.</text>
+    <text x="436" y="432" font-size="16" font-weight="bold">Mensch</text>
+    <text x="436" y="454" font-size="13" fill="#5E6B66">freigeben, verhandeln, unterschreiben</text>
   </g>
   <g stroke="#5E6B66" stroke-width="1.5" fill="none" marker-end="url(#p)">
     <path d="M170,68 V104"/>
@@ -48,7 +48,7 @@
     <text x="180" y="189">ja</text>
     <text x="359" y="226" text-anchor="middle">ja</text>
     <text x="180" y="289">nein</text>
-    <text x="359" y="326" text-anchor="middle">ja</text>
-    <text x="180" y="404">nein</text>
+    <text x="359" y="326" text-anchor="middle">nein</text>
+    <text x="180" y="404">ja</text>
   </g>
 </svg>
