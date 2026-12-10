@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 500" width="760" height="500" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Three questions sort every step into one of four buckets: delete, code, human or agent">
+  <title>Three questions sort every step into one of four buckets: delete, code, human or agent</title>
+  <rect width="760" height="500" rx="12" fill="#F3EBDD"/>
+  <defs>
+    <marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#5E6B66"/>
+    </marker>
+  </defs>
+  <rect x="40" y="24" width="260" height="44" rx="22" fill="#EADFCB" stroke="#5E6B66" stroke-width="1.5"/>
+  <text x="170" y="51" font-size="15" text-anchor="middle" fill="#1F3B3D">A step in the real process</text>
+  <g fill="#F3EBDD" stroke="#5E6B66" stroke-width="1.5">
+    <rect x="40" y="106" width="260" height="56" rx="6"/>
+    <rect x="40" y="206" width="260" height="56" rx="6"/>
+    <rect x="40" y="306" width="260" height="56" rx="6"/>
+  </g>
+  <g font-size="15" text-anchor="middle" fill="#1F3B3D">
+    <text x="170" y="139">Is the step needed?</text>
+    <text x="170" y="239">Does it follow fixed rules?</text>
+    <text x="170" y="330">Is something decided</text>
+    <text x="170" y="349">or approved here?</text>
+  </g>
+  <rect x="420" y="102" width="300" height="64" rx="10" fill="#EADFCB" stroke="#9A9384" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <rect x="420" y="202" width="300" height="64" rx="10" fill="#F3EBDD" stroke="#1F3B3D" stroke-width="1.5"/>
+  <rect x="420" y="302" width="300" height="64" rx="10" fill="#F6D9CF" stroke="#E8735A" stroke-width="1.5"/>
+  <rect x="420" y="402" width="300" height="72" rx="10" fill="#D5E4E0" stroke="#2F6F6D" stroke-width="1.5"/>
+  <g fill="#1F3B3D">
+    <text x="436" y="128" font-size="16" font-weight="bold">Delete</text>
+    <text x="436" y="150" font-size="13" fill="#5E6B66">rework, duplicate alignment</text>
+    <text x="436" y="228" font-size="16" font-weight="bold">Code</text>
+    <text x="436" y="250" font-size="13" fill="#5E6B66">rules, limits, calculations</text>
+    <text x="436" y="328" font-size="16" font-weight="bold">Human</text>
+    <text x="436" y="350" font-size="13" fill="#5E6B66">approve, negotiate, take responsibility</text>
+    <text x="436" y="428" font-size="16" font-weight="bold">Agent</text>
+    <text x="436" y="448" font-size="13" fill="#5E6B66">classify, search, prepare a draft.</text>
+    <text x="436" y="465" font-size="13" fill="#5E6B66">Prepares, then stops.</text>
+  </g>
+  <g stroke="#5E6B66" stroke-width="1.5" fill="none" marker-end="url(#p)">
+    <path d="M170,68 V104"/>
+    <path d="M170,162 V204"/>
+    <path d="M170,262 V304"/>
+    <path d="M300,134 H418"/>
+    <path d="M300,234 H418"/>
+    <path d="M300,334 H418"/>
+    <path d="M170,362 V438 H418"/>
+  </g>
+  <g font-size="13" fill="#5E6B66">
+    <text x="359" y="126" text-anchor="middle">no</text>
+    <text x="180" y="189">yes</text>
+    <text x="359" y="226" text-anchor="middle">yes</text>
+    <text x="180" y="289">no</text>
+    <text x="359" y="326" text-anchor="middle">yes</text>
+    <text x="180" y="404">no</text>
+  </g>
+</svg>
