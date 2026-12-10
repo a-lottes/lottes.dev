@@ -18,11 +18,15 @@
   }
 }
 ---
-<details class="tagfilter">
-  <summary>{{ "filter_by_tag" | i18n }}</summary>
-  {% set tags = collections.posts | filterCollectionLang | getAllTags %}
-  {% include "components/taggroup.njk" %}
-</details>
+<nav class="tagfilter" aria-label="{{ "filter_by_tag" | i18n }}">
+  {% set tagCounts = [] %}
+  {% for post in collections.posts | filterCollectionLang %}{% for tag in post.data.tags | filterTagList %}{% set tagCounts = (tagCounts.push(tag), tagCounts) %}{% endfor %}{% endfor %}
+  <ul class="chips chips--links">
+    {% for tag, n in tagCounts | countBy %}
+      <li><a class="chip" href="{{ "/blog/tags/" | locale_url }}{{ tag | slugify }}/">{{ tag }}<span class="chip__c">{{ n }}</span></a></li>
+    {% endfor %}
+  </ul>
+</nav>
 
 {% if not pagination.pageNumber %}
   {% set featuredPost = pagination.items | first %}

@@ -1,63 +1,38 @@
 {% from "components/icon.njk" import icon %}
 <footer class="site-footer" role="contentinfo" id="footer">
-  <div class="container">
-    <div class="site-footer__top">
-      <div class="site-footer__brand">
-        <a class="brand" href="{{ "/" | locale_url }}" title="{{ "home" | i18n }} - {{ metadata.service }}">
-          {% include "components/logo.svg.njk" %}
-          <span class="brand__motto">Agentic AI
-Delivery
-Governance</span>
-        </a>
-        <p class="site-footer__title">
-          <strong>{{ metadata.title }}</strong>
-          <span>{{ "site_description" | i18n }}</span>
-        </p>
-      </div>
-      <p class="site-footer__desc">{{ "footer_description" | i18n }}</p>
-      <div class="cluster">
-        {% if metadata.github_url %}
-          <a class="icon-button" href="{{ metadata.github_url }}" target="_blank" rel="noopener me"
-             title="GitHub - {{ "new_window" | i18n }}">
-            <span class="visually-hidden">GitHub</span>{{ icon("github") }}
-          </a>
-        {% endif %}
-        {% if metadata.linkedin_url %}
-          <a class="icon-button" href="{{ metadata.linkedin_url }}" target="_blank" rel="noopener me"
-             title="LinkedIn - {{ "new_window" | i18n }}">
-            <span class="visually-hidden">LinkedIn</span>{{ icon("linkedin") }}
-          </a>
-        {% endif %}
-        {% if metadata.twitter_url %}
-          <a class="icon-button" href="{{ metadata.twitter_url }}" target="_blank" rel="noopener me"
-             title="X - {{ "new_window" | i18n }}">
-            <span class="visually-hidden">X</span>{{ icon("x") }}
-          </a>
-        {% endif %}
-        {% if metadata.mastodon_url %}
-          <a class="icon-button" href="{{ metadata.mastodon_url }}" target="_blank" rel="noopener me"
-             title="Mastodon - {{ "new_window" | i18n }}">
-            <span class="visually-hidden">Mastodon</span>{{ icon("link") }}
-          </a>
-        {% endif %}
-        <a class="icon-button" href="/feed/feed.xml" title="{{ "rss_feed" | i18n }}">
-          <span class="visually-hidden">{{ "rss_feed" | i18n }}</span>{{ icon("rss") }}
-        </a>
-      </div>
+  <div class="container site-footer__top">
+    <div class="site-footer__brand">
+      <a class="brand" href="{{ "/" | locale_url }}" title="{{ "home" | i18n }} – {{ metadata.title }}">
+        <span class="brand__mark" aria-hidden="true"></span>
+        <span class="brand__name">{{ metadata.title }}</span>
+      </a>
+      <p class="meta">{{ "footer_claim" | i18n }}</p>
     </div>
-    {% include "components/newsletter-signup.njk" %}
-    <div class="site-footer__bottom">
+    <div>
+      <h2 class="site-footer__head">{{ "follow" | i18n }}</h2>
+      <ul class="site-footer__links">
+        {% if metadata.github_url %}<li><a href="{{ metadata.github_url }}" rel="noopener me">GitHub</a></li>{% endif %}
+        {% if metadata.linkedin_url %}<li><a href="{{ metadata.linkedin_url }}" rel="noopener me">LinkedIn</a></li>{% endif %}
+        {% if metadata.twitter_url %}<li><a href="{{ metadata.twitter_url }}" rel="noopener me">X</a></li>{% endif %}
+        {% if metadata.mastodon_url %}<li><a href="{{ metadata.mastodon_url }}" rel="noopener me">Mastodon</a></li>{% endif %}
+        <li><a href="/feed/feed.xml">{{ "rss_feed" | i18n }}</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="site-footer__head">{{ "site" | i18n }}</h2>
       <ul class="site-footer__links">
         <li><a href="/sitemap/">{{ "sitemap" | i18n }}</a></li>
-        <li>
-          <a href="{{ "accessibility_url" | i18n }}">
-            {{ "accessibility" | i18n }}
-          </a>
-        </li>
+        <li><a href="{{ "accessibility_url" | i18n }}">{{ "accessibility" | i18n }}</a></li>
         <li><a href="{{ "legal_url" | i18n }}">{{ "legal" | i18n }}</a></li>
         <li><a href="{{ "personal_data_url" | i18n }}">{{ "personal_data" | i18n }}</a></li>
       </ul>
-      <p class="site-footer__copy">© {{ page.date | getYear }} {{ metadata.author.name }}</p>
+    </div>
+    <a class="to-top" href="#top">{{ "back_to_top" | i18n }} <span class="icon-button" aria-hidden="true">{{ icon("arrow-up", 14) }}</span></a>
+  </div>
+  <div class="site-footer__base">
+    <div class="container">
+      <span class="meta">© {{ page.date | getYear }} {{ metadata.author.name }}</span>
+      <span class="meta">{{ "built_in" | i18n }}</span>
     </div>
   </div>
 </footer>

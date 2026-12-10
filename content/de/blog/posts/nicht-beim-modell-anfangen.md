@@ -4,6 +4,12 @@ description: "Wie ein Forward Deployed Engineer einen Ablauf zerlegt, bevor er K
 date: 2026-12-10
 draft: false
 translationKey: start-with-the-work
+teaser:
+  tiles:
+    - {k: "01 · Nötig?", b: "Löschen", s: "Kein Schritt, kein Problem", variant: del}
+    - {k: "02 · Feste Regeln?", b: "Code", s: "Deterministisch, testbar"}
+    - {k: "03 · Entscheidung?", b: "Mensch", s: "Freigaben bleiben bei Menschen"}
+    - {k: "04 · Der Rest", b: "Agent", s: "Prüfbar gegen Dokumente", variant: agent}
 tags:
   - agentische-workflows
   - best-practices

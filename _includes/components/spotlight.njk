@@ -1,32 +1,41 @@
 {%- set item = spotlight[lang] -%}
-<section class="section section--alt">
-  <div class="container feature">
-    <div>
-      <span class="section-head__label section-head__label--alt">{{ item.label }}</span>
-      <h2>{{ item.title }}</h2>
-      <p class="section-head__desc">{{ item.text }}</p>
-      {%- if item.points %}
-      <ul class="feature__list">
+<section class="section" id="open-source" aria-labelledby="aspark-h">
+  <div class="container">
+    <div class="sec-head"><span class="label">{{ item.label }}</span><span class="meta">{{ item.meta }}</span></div>
+    <div class="aspark">
+      <div class="reveal">
+        <h2 class="h2" id="aspark-h">{{ item.title }} <span class="soft">{{ item.titleSoft }}</span></h2>
+        <p class="lead">{{ item.text }}</p>
+        <p class="aspark__actions">
+          {%- for action in item.actions %}
+          <a class="button{% if action.ghost %} button--ghost{% endif %}" href="{{ action.url }}"{% if action.external %} rel="noopener"{% endif %}>{{ action.label }} <span class="ar" aria-hidden="true">↗</span></a>
+          {%- endfor %}
+        </p>
+      </div>
+      <ul class="feats">
         {%- for point in item.points %}
-        <li><strong>{{ point.term }}:</strong> {{ point.text }}</li>
+        <li class="feat reveal"{% if point.visual == "gates" %} data-gates{% endif %}>
+          <div class="feat__vis" aria-hidden="true">
+            {%- if point.visual == "gates" %}
+              <span class="gates"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span>
+            {%- elif point.visual == "graph" %}
+              <span class="graph"><svg viewBox="0 0 110 56"><path d="M6 28L40 10M6 28L40 46M40 10L76 28M40 46L76 28M76 28L104 28"/></svg><i></i><i></i><i></i><i></i><i></i></span>
+            {%- elif point.visual == "checks" %}
+              <span class="checks">{% for c in point.checks %}<span>{{ c }}</span>{% endfor %}</span>
+            {%- endif %}
+          </div>
+          <div><b>{{ point.term }}</b><p>{{ point.text }}{% if point.hint %} <span class="meta feat__hint" hidden>{{ point.hint }}</span>{% endif %}</p></div>
+        </li>
         {%- endfor %}
+        {%- if item.demo %}
+        <li class="reveal">
+          <a class="demo" href="{{ item.demo.video }}" rel="noopener">
+            <span class="demo__play" aria-hidden="true">▶</span>
+            <span><b>{{ item.demo.title }}</b><span class="meta">{{ item.demo.caption }}</span></span>
+          </a>
+        </li>
+        {%- endif %}
       </ul>
-      {%- endif %}
-      <p class="cluster">
-        {%- for action in item.actions %}
-        <a class="button{% if action.ghost %} button--ghost{% endif %}" href="{{ action.url }}">{{ action.label }}</a>
-        {%- endfor %}
-      </p>
     </div>
-    <figure class="feature__media">
-      {%- if item.media.video %}
-      <video controls playsinline preload="none" poster="{{ item.media.poster }}" src="{{ item.media.video }}"></video>
-      {%- else %}
-      <img src="{{ item.media.image }}" alt="{{ item.media.alt }}" width="{{ item.media.width }}" height="{{ item.media.height }}" loading="lazy">
-      {%- endif %}
-      {%- if item.media.caption %}
-      <figcaption class="feature__caption">{{ item.media.caption }}</figcaption>
-      {%- endif %}
-    </figure>
   </div>
 </section>

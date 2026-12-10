@@ -18,7 +18,7 @@ kann sich hier bedienen — vor allem beim i18n-Setup, das in den meisten Eleven
 - Eleventy 2
 - Nunjucks + Markdown
 - Eigenes CSS (Design-Tokens, Light/Dark), keine CSS-Frameworks
-- Inter + Source Serif 4 (selbst gehostet via Fontsource)
+- Geist + Geist Mono (selbst gehostet via Fontsource)
 - Pagefind (Suche)
 - Eleventy Navigation + Pagination
 - RSS/JSON Feed + ICS Kalender
@@ -91,9 +91,14 @@ Das CSS liegt in `public/css/` und wird von `_includes/layouts/base.njk` inline 
 - `components.css`: Header, Nav, Cards, Footer usw.
 
 JavaScript in `public/js/` (vanilla, ohne Dependencies): `theme.js` (Light/Dark/System-Toggle),
-`nav.js` (Menüs und Sprachwechsler), `network.js` (animiertes Netzwerk im Hero der Startseiten,
-aktiviert über `heroCanvas: true` im Frontmatter), `newsletter.js` (Anmeldeformular im Footer
-und am Ende jedes Blogartikels).
+`nav.js` (Menüs und mobiles Menü), `site.js` (Header-Zustand, Einblend-Animationen, Tag-Filter
+der Startseite, aktives Inhaltsverzeichnis, Link kopieren), `search.js` (Such-Overlay mit
+Pagefind, ⌘K / Strg+K), `newsletter.js` (Anmeldeformular auf der Startseite und am Ende jedes
+Blogartikels).
+
+Texte der Startseite liegen in `_data/home.js` (Hero, Kennzahlen, Themen, Über mich) und
+`_data/spotlight.js` (aSPARK-Abschnitt). Ein Beitrag kann mit `teaser.tiles` im Frontmatter
+eine eigene Grafik für die Hervorhebung als neuester Beitrag mitbringen.
 
 ## Mehrsprachigkeit
 

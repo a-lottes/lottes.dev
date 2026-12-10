@@ -1,0 +1,16 @@
+{#- One row of the post list. Expects `post`. -#}
+{%- set rowTags = post.data.tags | filterTagList -%}
+<li class="post-row" data-tags="{{ rowTags | join(" ") }}">
+  <a href="{{ post.url }}">
+    <time datetime="{{ post.date | htmlDateString }}">{{ post.date | readableDate("dd LLL yyyy") }}</time>
+    <span class="post-row__body">
+      <span class="post-row__title">{{ post.data.title }}</span>
+      {% if post.data.description %}<span class="post-row__excerpt">{{ post.data.description | safe }}</span>{% endif %}
+    </span>
+    <span class="post-row__side">
+      <span class="meta">{{ post.templateContent | readingTime }} {{ "min_read" | i18n }}</span>
+      {% if rowTags | length %}<span class="tag">{{ rowTags | first }}</span>{% endif %}
+    </span>
+    <span class="post-row__go" aria-hidden="true">→</span>
+  </a>
+</li>

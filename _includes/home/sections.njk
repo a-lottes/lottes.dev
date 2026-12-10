@@ -1,0 +1,120 @@
+{#- Homepage, shared by every language. Copy comes from _data/home.js and
+    _data/spotlight.js; the page front matter brings the headline. -#}
+{% from "components/icon.njk" import icon %}
+{% set h = home[lang] %}
+{% set langPosts = collections.posts | filterCollectionLang | reverse %}
+{% set postsCount = langPosts | length %}
+{% set featuredPost = langPosts | first %}
+{% set listPosts = langPosts | after(1) | head(numberOfLatestPostsToShow) %}
+
+<section class="hero">
+  <div class="container">
+    <div class="hero__grid">
+      <div class="reveal">
+        <p class="label hero__eyebrow"><span class="pulse" aria-hidden="true"></span>{{ h.eyebrow }}</p>
+        <h1 class="h1">{{ heroTitle }} <span class="soft">{{ heroSoft }}</span></h1>
+        <p class="lead hero__lead">{{ h.lead }}</p>
+        <p class="hero__actions">
+          <a class="button" href="#blog">{{ h.actions.blog }} <span class="ar" aria-hidden="true">→</span></a>
+          <a class="button button--ghost" href="#about">{{ h.actions.about }}</a>
+        </p>
+      </div>
+      <div class="portrait-card reveal">
+        <div class="portrait"><div class="portrait__inner"><div class="portrait__img">
+          <img src="/img/andreas-lottes-256.png" srcset="/img/andreas-lottes-256.png 256w, /img/andreas-lottes.png 800w"
+               sizes="(max-width: 760px) 180px, 300px" width="256" height="256" alt="{{ h.portraitAlt }}" fetchpriority="high">
+        </div></div></div>
+        {% if featuredPost %}
+          <a class="now" href="{{ featuredPost.url }}">
+            <span class="label">{{ "new_label" | i18n }} · {{ featuredPost.date | readableDate("dd LLL yyyy") }}</span>
+            <b>{{ featuredPost.data.title }}</b>
+          </a>
+        {% endif %}
+      </div>
+    </div>
+
+    <h2 class="visually-hidden">{{ h.statsLabel }}</h2>
+    <ul class="stats reveal">
+      {% for stat in h.stats %}
+        <li class="stat">
+          <span class="stat__n"><span data-count="{{ stat.n }}">{{ stat.n }}</span>{% if stat.suffix %}<small>{{ stat.suffix }}</small>{% endif %}</span>
+          <span class="stat__text">{{ stat.text }}</span>
+        </li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+
+<section class="section" id="blog" aria-labelledby="blog-h">
+  <div class="container">
+    <div class="sec-head">
+      <h2 class="label" id="blog-h">{{ h.blogHead }}</h2>
+      <a class="more" href="/{{ lang }}/blog/">{{ h.allPosts | replace("{n}", postsCount) }} <span class="ar" aria-hidden="true">→</span></a>
+    </div>
+
+    {% if featuredPost %}{% include "featured-post.njk" %}{% endif %}
+
+    {#- Tags shared by at least two of the listed posts become filter chips. -#}
+    {% set chipTags = [] %}
+    {% for post in listPosts %}{% for tag in post.data.tags | filterTagList %}{% set chipTags = (chipTags.push(tag), chipTags) %}{% endfor %}{% endfor %}
+    <div class="list-tools">
+      <div class="chips" role="group" aria-label="{{ "filter_by_tag" | i18n }}" data-chips
+           data-count-all="{{ h.listCount }}" data-count-tag="{{ h.listCountTag }}" hidden>
+        <button class="chip" type="button" aria-pressed="true" data-tag="all">{{ "all_tag" | i18n }}<span class="chip__c">{{ listPosts | length }}</span></button>
+        {% for tag, n in chipTags | countBy %}
+          {% if n > 1 %}<button class="chip" type="button" aria-pressed="false" data-tag="{{ tag }}">{{ tag }}<span class="chip__c">{{ n }}</span></button>{% endif %}
+        {% endfor %}
+      </div>
+      <a class="button button--ghost button--sm" href="#search" data-search-open>{{ icon("search", 14) }}{{ "search" | i18n }}</a>
+    </div>
+
+    {% set postslist = listPosts %}
+    {% include "postslist.njk" %}
+
+    <div class="list-foot">
+      <span class="meta" data-chips-count aria-live="polite">{{ h.listCount | replace("{n}", listPosts | length) }}</span>
+      <a class="button button--ghost" href="/{{ lang }}/blog/">{{ "browse_archive" | i18n }} <span class="ar" aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="topics-h">
+  <div class="container">
+    <div class="sec-head"><h2 class="label" id="topics-h">{{ h.topicsHead }}</h2><span class="meta">{{ h.topicsMeta }}</span></div>
+    <ul class="topics">
+      {% for topic in h.topics %}
+        <li class="topic reveal">
+          <span class="topic__num">{{ "0" + loop.index }}</span>
+          <h3 class="h3">{{ topic.title }}</h3>
+          <p>{{ topic.text }}</p>
+          <a class="more" href="{{ topic.href or ("/" + lang + "/blog/tags/" + topic.tag + "/") }}">{{ topic.link }} <span class="ar" aria-hidden="true">→</span></a>
+        </li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+
+{% include "components/spotlight.njk" %}
+
+<section class="section" id="about" aria-labelledby="about-h">
+  <div class="container">
+    <div class="sec-head"><h2 class="label" id="about-h">{{ h.aboutHead }}</h2><span class="meta">{{ h.aboutMeta }}</span></div>
+    <div class="about">
+      <div class="panel reveal">
+        <div class="about__who">
+          <span class="avatar"><img src="/img/andreas-lottes-256.png" alt="" width="56" height="56" loading="lazy"></span>
+          <div><b>{{ metadata.author.name }}</b><span class="meta">{{ h.aboutRole }}</span></div>
+        </div>
+        {% for p in h.about %}<p class="text">{{ p }}</p>{% endfor %}
+        <ul class="socials">
+          <li><a href="{{ "/about/" | locale_url }}">{{ h.aboutMore }} →</a></li>
+          {% if metadata.linkedin_url %}<li><a href="{{ metadata.linkedin_url }}" rel="noopener me">LinkedIn ↗</a></li>{% endif %}
+          {% if metadata.github_url %}<li><a href="{{ metadata.github_url }}" rel="noopener me">GitHub ↗</a></li>{% endif %}
+          {% if metadata.twitter_url %}<li><a href="{{ metadata.twitter_url }}" rel="noopener me">X ↗</a></li>{% endif %}
+          <li><a href="/feed/feed.xml">RSS</a></li>
+        </ul>
+      </div>
+      {% set variant = "home" %}{% include "components/newsletter-signup.njk" %}
+    </div>
+  </div>
+</section>

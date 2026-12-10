@@ -1,18 +1,19 @@
-/* Design tokens. Dark values are declared twice on purpose: once behind an
+/* Design tokens. Soft, tactile surfaces ("soft UI"): every raised or pressed
+   element is drawn by a pair of shadows, one dark and one light, on the same
+   background colour. Dark values are declared twice on purpose: once behind an
    explicit data-theme, once behind the media query, so visitors on system
    preference are themed without any JavaScript running.
 
-   The accent duo (teal primary, orange secondary) is shared with the aSPARK
-   subdomain so the two sites read as one family. Both are re-mixed per theme:
-   aSPARK is dark-only and can use its bright teal everywhere, a blog with a
-   light mode cannot — the light values are darkened to clear 4.5:1 on --bg. */
+   Contrast on --bg: --ink-2 ~9:1 (body), --ink-3 ~5:1 (meta),
+   --ink-soft ~3.6:1 (large muted headline parts only). */
 
 :root {
     color-scheme: light dark;
 
-    --font-sans: "Inter Variable", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    --font-serif: "Source Serif 4 Variable", "Source Serif 4", Charter, "Iowan Old Style", Georgia, "Times New Roman", serif;
-    --font-mono: Consolas, Menlo, Monaco, "Andale Mono WT", "Andale Mono", "Lucida Console", "DejaVu Sans Mono", "Liberation Mono", "Courier New", monospace;
+    --font-sans: "Geist Variable", "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-mono: "Geist Mono Variable", "Geist Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    /* Kept as an alias so older templates referring to it keep working. */
+    --font-serif: var(--font-sans);
 
     --space-1: 0.25rem;
     --space-2: 0.5rem;
@@ -24,82 +25,121 @@
     --space-8: 5rem;
     --space-9: 7rem;
 
-    /* Section rhythm: the single knob that decides how much air the page has */
-    --section-gap: clamp(var(--space-7), 7vw, var(--space-9));
+    --section-gap: clamp(64px, 9vw, 112px);
 
-    --radius-sm: 6px;
-    --radius: 10px;
-    --radius-lg: 18px;
+    --radius-sm: 8px;
+    --radius: 18px;
+    --radius-lg: 24px;
+    --radius-xl: 32px;
 
-    --measure: 42rem;
+    --measure: 42.5rem;
     --measure-wide: 52rem;
-    --container: 68rem;
+    --container: 1160px;
+    --gutter: clamp(20px, 4vw, 40px);
 
-    --header-height: 4.25rem;
+    --header-height: 72px;
+    --ease: cubic-bezier(.22, .8, .24, 1);
 
     --syntax-tab-size: 2;
 
-    --bg: #fdfdfc;
-    --bg-alt: #f3f4f3;
-    --bg-raised: #ffffff;
-    --text: #1a1a18;
-    --text-muted: #5f5f5a;
-    --accent: #0e7c72;
-    --accent-hover: #0a5d55;
-    --accent-contrast: #ffffff;
-    --accent-2: #b4441f;
-    --border: #e3e4e1;
-    --border-strong: #c7c9c5;
-    --border-accent: #a8ceca;
-    --code-bg: #272822;
-    --shadow: 0 1px 2px rgb(0 0 0 / 6%), 0 4px 12px rgb(0 0 0 / 4%);
-    --shadow-raised: 0 2px 4px rgb(0 0 0 / 6%), 0 12px 28px rgb(0 0 0 / 8%);
+    /* Light */
+    --bg: #e9eaec;
+    --surface: #eeeff1;
+    --ink: #121316;
+    --ink-2: #3f4248;
+    --ink-3: #5f636a;
+    --ink-soft: #767a81;
+    --prose-ink: #272a2f;
+    --line: #d4d6da;
+    --accent: #2f4fd1;
+    --accent-hover: #2440b0;
+    --accent-soft: rgba(47, 79, 209, .08);
+    --on-ink: #ffffff;
+    --error: #a2321f;
+    --success: #2c6e3f;
+    --header-scrolled: rgba(233, 234, 236, .82);
+    --overlay: rgba(233, 234, 236, .7);
+    --scrim: rgba(18, 19, 22, .2);
+    --hover-tint: rgba(255, 255, 255, .55);
 
-    /* Signature canvas: read by network.js */
-    --network-node: #0e7c72;
-    --network-line: #8b8b83;
+    --sd: rgba(160, 165, 174, .5);
+    --sl: rgba(255, 255, 255, .92);
+
+    --code-bg: #1d1f24;
+
+    /* Legacy names, mapped onto the new palette */
+    --bg-alt: var(--surface);
+    --bg-raised: var(--bg);
+    --text: var(--ink);
+    --text-muted: var(--ink-3);
+    --accent-contrast: var(--on-ink);
+    --accent-2: var(--accent);
+    --border: var(--line);
+    --border-strong: var(--ink-soft);
+    --border-accent: var(--accent);
 }
 
 :root[data-theme="dark"] {
-    --bg: #0b0b10;
-    --bg-alt: #12121a;
-    --bg-raised: #16161f;
-    --text: #eceaf0;
-    --text-muted: #a0a0b4;
-    --accent: #5cd6ca;
-    --accent-hover: #8ae5db;
-    --accent-contrast: #04121a;
-    --accent-2: #f07a56;
-    --border: #26262f;
-    --border-strong: #3b3b47;
-    --border-accent: #2f6f68;
-    --code-bg: #272822;
-    --shadow: 0 1px 2px rgb(0 0 0 / 40%), 0 4px 12px rgb(0 0 0 / 25%);
-    --shadow-raised: 0 2px 4px rgb(0 0 0 / 45%), 0 14px 32px rgb(0 0 0 / 40%);
+    --bg: #1c1e22;
+    --surface: #202227;
+    --ink: #eceef2;
+    --ink-2: #c3c6cc;
+    --ink-3: #9a9ea6;
+    --ink-soft: #7f838b;
+    --prose-ink: #d7dadf;
+    --line: #2e3137;
+    --accent: #8ea2ff;
+    --accent-hover: #b3c0ff;
+    --accent-soft: rgba(142, 162, 255, .12);
+    --on-ink: #121316;
+    --error: #ff8f7a;
+    --success: #7fd19a;
+    --header-scrolled: rgba(28, 30, 34, .82);
+    --overlay: rgba(28, 30, 34, .72);
+    --scrim: rgba(0, 0, 0, .45);
+    --hover-tint: rgba(255, 255, 255, .04);
 
-    --network-node: #5cd6ca;
-    --network-line: #5e6470;
+    --sd: rgba(0, 0, 0, .5);
+    --sl: rgba(255, 255, 255, .045);
+
+    --code-bg: #141518;
 }
 
 @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
-        --bg: #0b0b10;
-        --bg-alt: #12121a;
-        --bg-raised: #16161f;
-        --text: #eceaf0;
-        --text-muted: #a0a0b4;
-        --accent: #5cd6ca;
-        --accent-hover: #8ae5db;
-        --accent-contrast: #04121a;
-        --accent-2: #f07a56;
-        --border: #26262f;
-        --border-strong: #3b3b47;
-        --border-accent: #2f6f68;
-        --code-bg: #272822;
-        --shadow: 0 1px 2px rgb(0 0 0 / 40%), 0 4px 12px rgb(0 0 0 / 25%);
-        --shadow-raised: 0 2px 4px rgb(0 0 0 / 45%), 0 14px 32px rgb(0 0 0 / 40%);
+        --bg: #1c1e22;
+        --surface: #202227;
+        --ink: #eceef2;
+        --ink-2: #c3c6cc;
+        --ink-3: #9a9ea6;
+        --ink-soft: #7f838b;
+        --prose-ink: #d7dadf;
+        --line: #2e3137;
+        --accent: #8ea2ff;
+        --accent-hover: #b3c0ff;
+        --accent-soft: rgba(142, 162, 255, .12);
+        --on-ink: #121316;
+        --error: #ff8f7a;
+        --success: #7fd19a;
+        --header-scrolled: rgba(28, 30, 34, .82);
+        --overlay: rgba(28, 30, 34, .72);
+        --scrim: rgba(0, 0, 0, .45);
+        --hover-tint: rgba(255, 255, 255, .04);
 
-        --network-node: #5cd6ca;
-        --network-line: #5e6470;
+        --sd: rgba(0, 0, 0, .5);
+        --sl: rgba(255, 255, 255, .045);
+
+        --code-bg: #141518;
     }
+}
+
+/* Shadows are composed from --sd/--sl, so they follow the theme by
+   themselves. */
+:root {
+    --raise: 6px 6px 16px var(--sd), -6px -6px 16px var(--sl);
+    --raise-lg: 12px 12px 30px var(--sd), -12px -12px 30px var(--sl);
+    --raise-sm: 3px 3px 8px var(--sd), -3px -3px 8px var(--sl);
+    --press: inset 4px 4px 10px var(--sd), inset -4px -4px 10px var(--sl);
+    --shadow: var(--raise-sm);
+    --shadow-raised: var(--raise);
 }

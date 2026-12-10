@@ -1,82 +1,104 @@
-/* Article typography. Serif body text, measured column. */
+/* Article typography: sans body text in a measured column. */
 
-/* The column runs to --measure-wide, but running text is re-capped to --measure
-   and centred, so prose keeps its comfortable line length while code blocks,
-   tables and figures are free to break out to the full width. */
 .prose {
-    max-width: var(--measure-wide);
-    font-family: var(--font-serif);
-    font-size: 1.0625rem;
+    max-width: var(--measure);
+    font-size: 17px;
     line-height: 1.75;
+    color: var(--prose-ink);
 }
 
 .prose > * {
-    max-width: var(--measure);
-    margin-inline: auto;
-}
-
-.prose > pre,
-.prose > .codeblock,
-.prose > figure,
-.prose > table,
-.prose > .highlight,
-.prose > .callout {
-    max-width: 100%;
+    margin-top: 0;
+    margin-bottom: 0;
 }
 
 .prose > * + * {
-    margin-top: var(--space-4);
+    margin-top: 20px;
 }
 
-/* Page headings run large (base.css); inside an article that would shout, so
-   the scale is re-capped here and the anchor offset clears the sticky header. */
 .prose h2,
 .prose h3,
 .prose h4 {
-    font-family: var(--font-sans);
-    margin-top: var(--space-7);
-    margin-bottom: var(--space-3);
-    scroll-margin-top: calc(var(--header-height) + var(--space-4));
+    color: var(--ink);
+    scroll-margin-top: 96px;
 }
 
 .prose h2 {
-    font-size: clamp(1.375rem, 1.2rem + 0.7vw, 1.625rem);
-    letter-spacing: -0.02em;
+    font-size: clamp(24px, 2.4vw, 30px);
+    font-weight: 400;
+    letter-spacing: -.03em;
+    line-height: 1.2;
+    margin-top: 56px;
 }
 
 .prose h3 {
-    font-size: 1.125rem;
+    font-size: 19px;
+    font-weight: 500;
+    letter-spacing: -.02em;
+    line-height: 1.3;
+    margin-top: 36px;
+}
+
+.prose h4 {
+    font-size: 17px;
+    font-weight: 500;
+    margin-top: 28px;
+}
+
+.prose > h2:first-child,
+.prose > .post-media + h2 {
+    margin-top: 0;
 }
 
 .prose h2 + *,
 .prose h3 + *,
 .prose h4 + * {
-    margin-top: 0;
+    margin-top: 14px;
+}
+
+.prose p,
+.prose li {
+    font-size: 17px;
+    line-height: 1.75;
 }
 
 .prose ul,
 .prose ol {
-    padding-left: var(--space-5);
+    padding-left: 22px;
 }
 
 .prose li + li {
-    margin-top: var(--space-2);
+    margin-top: 6px;
 }
 
-.prose a {
-    text-decoration-color: color-mix(in srgb, var(--accent) 40%, transparent);
+.prose li > ul,
+.prose li > ol {
+    margin-top: 6px;
 }
 
-.prose a:hover {
-    text-decoration-color: currentColor;
+.prose strong {
+    font-weight: 600;
+    color: var(--ink);
+}
+
+.prose a:not(.header-anchor):not(.button):not(.tag) {
+    text-decoration: underline;
+    text-decoration-color: var(--ink-3);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+    transition: text-decoration-color .2s;
+}
+
+.prose a:not(.header-anchor):not(.button):not(.tag):hover {
+    text-decoration-color: var(--ink);
 }
 
 .prose blockquote {
     margin-inline: 0;
-    padding: var(--space-2) 0 var(--space-2) var(--space-5);
-    border-left: 3px solid var(--accent);
-    color: var(--text-muted);
-    font-style: italic;
+    padding: 20px 24px;
+    border-radius: 22px;
+    box-shadow: var(--press);
+    color: var(--ink-2);
 }
 
 .prose blockquote > :last-child {
@@ -85,68 +107,92 @@
 
 .prose img {
     border-radius: var(--radius);
+    height: auto;
 }
 
 .prose figure {
-    margin-inline: 0;
+    margin: 40px 0;
+}
+
+.prose figure img {
+    width: 100%;
+    padding: clamp(12px, 2vw, 20px);
+    border-radius: var(--radius-lg);
+    background: var(--bg);
+    box-shadow: var(--press);
 }
 
 .prose figcaption {
-    margin-top: var(--space-2);
-    font-family: var(--font-sans);
-    font-size: 0.875rem;
-    color: var(--text-muted);
+    margin-top: 14px;
+    font-size: 13.5px;
+    line-height: 1.5;
+    color: var(--ink-3);
+    text-align: center;
+}
+
+.prose video {
+    width: 100%;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--raise);
 }
 
 .prose :not(pre) > code {
-    background-color: var(--bg-alt);
-    border: 1px solid var(--border);
-    border-radius: 4px;
-    padding: 0.1em 0.35em;
-    font-size: 0.875em;
+    padding: .12em .4em;
+    border-radius: 6px;
+    background-color: var(--surface);
+    box-shadow: inset 1px 1px 2px var(--sd), inset -1px -1px 2px var(--sl);
+    font-size: .85em;
     word-break: break-word;
 }
 
 .prose pre {
-    font-size: 0.875rem;
+    font-size: 14px;
 }
 
-/* Tables (markdown-it emits plain <table>; see eleventy.config.js) */
+.prose hr {
+    margin: 48px 0;
+}
+
+/* Tables (markdown-it emits plain <table>) */
 .prose table {
-    width: 100%;
-    border-collapse: collapse;
-    font-family: var(--font-sans);
-    font-size: 0.9375rem;
-    margin-block: var(--space-5);
     display: block;
+    width: 100%;
     overflow-x: auto;
+    border-collapse: collapse;
+    padding: 8px;
+    border-radius: 20px;
+    box-shadow: var(--press);
+    font-size: 14.5px;
+    line-height: 1.55;
 }
 
 .prose th,
 .prose td {
-    padding: var(--space-2) var(--space-3);
-    border-bottom: 1px solid var(--border);
+    padding: 12px 14px;
     text-align: left;
     vertical-align: top;
 }
 
 .prose th {
-    font-weight: 600;
-    border-bottom-color: var(--border-strong);
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    font-weight: 500;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--ink-3);
     white-space: nowrap;
 }
 
-.prose tbody tr:hover {
-    background-color: var(--bg-alt);
+.prose td {
+    border-top: 1px solid var(--line);
 }
 
 /* Direct links on markdown headings (markdown-it-anchor) */
 .header-anchor {
-    background-image: none;
     text-decoration: none;
     font-style: normal;
-    font-size: 1em;
-    margin-left: 0.1em;
+    font-size: .8em;
+    margin-left: .3em;
 }
 
 a[href].header-anchor,
@@ -155,11 +201,6 @@ a[href].header-anchor:visited {
 }
 
 a[href].header-anchor:focus,
-a[href].header-anchor:hover {
-    text-decoration: underline;
-}
-
-a[href].header-anchor:focus,
 :hover > a[href].header-anchor {
-    color: var(--text-muted);
+    color: var(--ink-soft);
 }

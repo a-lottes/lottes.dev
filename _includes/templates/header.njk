@@ -1,24 +1,21 @@
 {% from "components/icon.njk" import icon %}
-<header role="banner" class="site-header">
+<header role="banner" class="site-header" id="site-header">
   <div class="container site-header__inner">
-    {# Motto, tagline and feed link live in the footer to keep the header light. #}
-    <a class="brand" href="{{ "/" | locale_url }}"
-       title="{{ "home" | i18n }} - {{ metadata.title }} - {{ metadata.description }}">
-      {% include "components/logo.svg.njk" %}
+    <a class="brand" href="{{ "/" | locale_url }}" title="{{ "home" | i18n }} – {{ metadata.title }}">
+      <span class="brand__mark" aria-hidden="true"></span>
+      <span class="brand__name">{{ metadata.title }}</span>
     </a>
 
     {% set navScope = "desktop" %}
     {% include "templates/navigation.njk" %}
 
     <div class="site-header__tools">
-      <form class="search-field" role="search" action="{{ "/search-results/" | locale_url }}">
-        <label class="visually-hidden" for="search-input">{{ "search" | i18n }}</label>
-        <input id="search-input" name="term" type="search" placeholder="{{ "search_placeholder" | i18n }}">
-        <button type="submit" title="{{ "search" | i18n }}">
-          <span class="visually-hidden">{{ "search" | i18n }}</span>
-          {{ icon("search", 18) }}
-        </button>
-      </form>
+      {# Without JavaScript the link opens the overlay through :target and its
+         form submits to the search results page; search.js adds live results. #}
+      <a class="icon-button" href="#search" data-search-open title="{{ "search" | i18n }} (⌘K)">
+        <span class="visually-hidden">{{ "search" | i18n }}</span>
+        {{ icon("search", 16) }}
+      </a>
 
       {% set translateScope = "header" %}
       {% include "templates/translate.njk" %}
@@ -29,31 +26,54 @@
               data-label-system="{{ "system" | i18n }}"
               title="{{ "display_params" | i18n }}">
         <span class="visually-hidden">{{ "display_params" | i18n }}</span>
-        <span data-scheme-icon="light" hidden>{{ icon("sun", 18) }}</span>
-        <span data-scheme-icon="dark" hidden>{{ icon("moon", 18) }}</span>
-        <span data-scheme-icon="system" hidden>{{ icon("monitor", 18) }}</span>
+        <span data-scheme-icon="light" hidden>{{ icon("sun", 16) }}</span>
+        <span data-scheme-icon="dark" hidden>{{ icon("moon", 16) }}</span>
+        <span data-scheme-icon="system" hidden>{{ icon("monitor", 16) }}</span>
       </button>
+
+      <a class="button button--sm site-header__cta" href="{{ "/" | locale_url }}#newsletter">
+        {{ "subscribe" | i18n }} <span class="ar" aria-hidden="true">→</span>
+      </a>
 
       <button id="menu-toggle" class="icon-button menu-toggle" type="button"
               aria-expanded="false" aria-controls="mobile-panel" title="{{ "menu" | i18n }}">
         <span class="visually-hidden">{{ "menu" | i18n }}</span>
-        {{ icon("menu", 20) }}
+        {{ icon("menu", 16) }}
       </button>
     </div>
   </div>
 
-  <div class="mobile-panel" id="mobile-panel" hidden>
-    <div class="container">
+  <div class="drawer" id="mobile-panel" hidden>
+    <div class="drawer__panel" role="dialog" aria-label="{{ "menu" | i18n }}">
+      <div class="drawer__top">
+        <span class="brand"><span class="brand__mark" aria-hidden="true"></span><span class="brand__name">{{ metadata.title }}</span></span>
+        <button class="icon-button" type="button" data-drawer-close title="{{ "close" | i18n }}">
+          <span class="visually-hidden">{{ "close" | i18n }}</span>
+          {{ icon("close", 16) }}
+        </button>
+      </div>
       {% set navScope = "mobile" %}
       {% include "templates/navigation.njk" %}
-      <form class="search-field" role="search" action="{{ "/search-results/" | locale_url }}">
-        <label class="visually-hidden" for="search-input-mobile">{{ "search" | i18n }}</label>
-        <input id="search-input-mobile" name="term" type="search" placeholder="{{ "search_placeholder" | i18n }}">
-        <button type="submit" title="{{ "search" | i18n }}">
-          <span class="visually-hidden">{{ "search" | i18n }}</span>
-          {{ icon("search", 18) }}
-        </button>
-      </form>
+      {% set translateScope = "mobile" %}
+      {% include "templates/translate.njk" %}
+      <a class="button drawer__cta" href="{{ "/" | locale_url }}#newsletter">
+        {{ "subscribe_newsletter" | i18n }} <span class="ar" aria-hidden="true">→</span>
+      </a>
     </div>
   </div>
 </header>
+
+<div class="search" id="search" role="dialog" aria-modal="true" aria-label="{{ "search" | i18n }}" data-pagefind-ignore>
+  <a class="search__scrim" href="#" tabindex="-1" aria-hidden="true" data-search-close></a>
+  <div class="search__box">
+    <form class="search__field" role="search" action="{{ "/search-results/" | locale_url }}">
+      {{ icon("search", 16) }}
+      <label class="visually-hidden" for="search-input">{{ "search" | i18n }}</label>
+      <input id="search-input" name="term" type="search" placeholder="{{ "search_placeholder" | i18n }}" autocomplete="off">
+      <kbd>Esc</kbd>
+    </form>
+    <ul class="search__results" id="search-live" aria-live="polite"
+        data-empty="{{ "search_empty" | i18n }}"
+        data-pagefind="{{ "/_pagefind/pagefind.js" | htmlBaseUrl }}"></ul>
+  </div>
+</div>

@@ -4,6 +4,12 @@ description: "How a Forward Deployed Engineer takes a process apart before using
 date: 2026-12-10
 draft: false
 translationKey: start-with-the-work
+teaser:
+  tiles:
+    - {k: "01 · Needed?", b: "Delete", s: "No step, no problem", variant: del}
+    - {k: "02 · Fixed rules?", b: "Code", s: "Deterministic, testable"}
+    - {k: "03 · Decision?", b: "Human", s: "Approval stays with people"}
+    - {k: "04 · What's left", b: "Agent", s: "Checkable against documents", variant: agent}
 tags:
   - agentic-workflows
   - best-practices

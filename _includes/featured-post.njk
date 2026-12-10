@@ -1,20 +1,32 @@
-{#- The newest post, promoted at the top of the blog index (page 1 only).
-    Expects `featuredPost` in context. -#}
+{#- The newest post, promoted on the homepage and on page 1 of the blog index.
+    Expects `featuredPost`. A post can bring its own teaser graphic through
+    `teaser` in its front matter (four labelled tiles); otherwise its image is
+    shown, and without either the card runs in one column. -#}
 {% set fp = featuredPost %}
 {% set fpImg = fp.data.image.path | resolvePath(fp) if fp.data.image else null %}
-<article class="featured {{ "featured--no-media" if not fpImg }}" data-pagefind-ignore>
-  {% if fpImg %}
+{% set fpTags = fp.data.tags | filterTagList %}
+<article class="featured{{ " featured--solo" if not (fp.data.teaser or fpImg) }} reveal" data-pagefind-ignore>
+  <div class="featured__body">
+    <span class="label featured__badge"><span class="pulse" aria-hidden="true"></span>{{ "newest_post" | i18n }}</span>
+    <h3 class="h2 featured__title"><a href="{{ fp.url }}">{{ fp.data.title }}</a></h3>
+    {% if fp.data.description %}
+      <p class="text featured__desc">{{ fp.data.description | safe }}</p>
+    {% endif %}
+    <div class="post-meta">
+      <time class="meta" datetime="{{ fp.date | htmlDateString }}">{{ fp.date | readableDate("dd LLL yyyy") }}</time>
+      <span class="post-meta__sep" aria-hidden="true"></span>
+      <span class="meta">{{ fp.templateContent | readingTime }} {{ "min_read" | i18n }}</span>
+      {% for tag in fpTags %}<span class="tag">{{ tag }}</span>{% endfor %}
+    </div>
+    <span class="more" aria-hidden="true">{{ "read_post" | i18n }} <span class="ar">→</span></span>
+  </div>
+  {% if fp.data.teaser %}
+    <div class="buckets" aria-hidden="true">
+      {% for tile in fp.data.teaser.tiles %}
+        <div class="bucket{{ " bucket--" + tile.variant if tile.variant }}"><span class="bucket__k">{{ tile.k }}</span><b>{{ tile.b }}</b><span>{{ tile.s }}</span></div>
+      {% endfor %}
+    </div>
+  {% elif fpImg %}
     <div class="featured__media">{% imageSync fpImg, fp.data.image.alt %}</div>
   {% endif %}
-  <div class="featured__body">
-    <span class="featured__eyebrow">{{ "latest" | i18n }}</span>
-    <h2 class="featured__title"><a href="{{ fp.url }}">{{ fp.data.title }}</a></h2>
-    {% if fp.data.description %}
-      <p class="featured__desc">{{ fp.data.description | safe }}</p>
-    {% endif %}
-    <p class="featured__meta">
-      <time datetime="{{ fp.date | htmlDateString }}">{{ fp.date | readableDate }}</time>
-      <span class="meta-sep">{{ fp.templateContent | readingTime }} {{ "min_read" | i18n }}</span>
-    </p>
-  </div>
 </article>

@@ -8,7 +8,7 @@
 [functions]
   directory = "netlify/functions"
 
-# ── Newsletter signup (footer + end of posts) ──────────────────────────
+# ── Newsletter signup (homepage + end of posts) ──────────────────────────
 # Keeps the function's implementation path out of the public-facing form.
 [[redirects]]
   from = "/api/subscribe"

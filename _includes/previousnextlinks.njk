@@ -1,30 +1,16 @@
-{% from "components/component.njk" import component with context %}
 {% set previousPost = currentPosts | filterCollectionLang | getPreviousCollectionItem %}
 {% set nextPost = currentPosts | filterCollectionLang | getNextCollectionItem %}
 {% if nextPost or previousPost %}
-  <section class="post-footer" data-pagefind-ignore>
-    <h2>{{ "read_also" | i18n }}</h2>
-    <ul class="grid">
-      {% if previousPost %}
-        <li>
-          {{ component("card", {
-            url: previousPost.url,
-            title: previousPost.data.title,
-            date: previousPost.date,
-            addClass: "card--sm"
-          }) }}
-        </li>
+  <section class="related-posts" data-pagefind-ignore>
+    <h2 class="visually-hidden">{{ "read_also" | i18n }}</h2>
+    {% for rel in [nextPost, previousPost] %}
+      {% if rel %}
+        <a class="related" href="{{ rel.url }}">
+          <span class="label">{{ "further_reading" | i18n }}</span>
+          <span class="h3 related__title">{{ rel.data.title }}</span>
+          <span class="meta">{{ rel.date | readableDate("dd LLL yyyy") }} · {{ rel.templateContent | readingTime }} {{ "min_read" | i18n }}</span>
+        </a>
       {% endif %}
-      {% if nextPost %}
-        <li>
-          {{ component("card", {
-            url: nextPost.url,
-            title: nextPost.data.title,
-            date: nextPost.date,
-            addClass: "card--sm"
-          }) }}
-        </li>
-      {% endif %}
-    </ul>
+    {% endfor %}
   </section>
 {% endif %}

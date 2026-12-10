@@ -1,14 +1,15 @@
-{% set variant = variant or "footer" %}
+{# Variants: "home" (panel next to About on the homepage) and "post"
+   (end of an article). Both post to the Netlify function via newsletter.js. #}
+{% set variant = variant or "post" %}
 {% set fieldId = "newsletter-email-" + variant %}
-<div class="newsletter newsletter--{{ variant }}" data-pagefind-ignore>
-  <div class="newsletter__text">
-    {% if variant == "home" %}
-      <h2 class="newsletter__title">{{ "newsletter_home_title" | i18n }}</h2>
-    {% else %}
-      <p class="newsletter__title">{{ "newsletter_title" | i18n }}</p>
-    {% endif %}
-    <p class="newsletter__desc">{{ "newsletter_description" | i18n }}</p>
-  </div>
+<div class="newsletter newsletter--{{ variant }} panel" id="newsletter" data-pagefind-ignore>
+  <span class="label">{{ "newsletter_title" | i18n }}</span>
+  {% if variant == "home" %}
+    <h2 class="h2 newsletter__title">{{ "newsletter_home_title" | i18n }} <span class="soft">{{ "newsletter_home_title_soft" | i18n }}</span></h2>
+  {% else %}
+    <p class="h3 newsletter__title">{{ "newsletter_home_title" | i18n }} <span class="soft">{{ "newsletter_home_title_soft" | i18n }}</span></p>
+  {% endif %}
+  <p class="text newsletter__desc">{{ "newsletter_description" | i18n }}</p>
   <form class="newsletter__form" action="/api/subscribe" method="post" novalidate
         data-success="{{ "newsletter_success" | i18n }}"
         data-error="{{ "newsletter_error" | i18n }}"
@@ -16,11 +17,11 @@
     {# Honeypot: hidden from people, visible to simple bots that fill every field. #}
     <input type="text" name="company" class="newsletter__hp" tabindex="-1" autocomplete="off" aria-hidden="true">
     <input type="hidden" name="lang" value="{{ page.lang }}">
-    <div class="newsletter__row">
+    <div class="field">
       <label class="visually-hidden" for="{{ fieldId }}">{{ "newsletter_email_label" | i18n }}</label>
       <input class="newsletter__input" type="email" name="email" id="{{ fieldId }}"
              placeholder="{{ "newsletter_email_label" | i18n }}" autocomplete="email" required>
-      <button class="button" type="submit">{{ "subscribe" | i18n }}</button>
+      <button class="button button--sm" type="submit">{{ "subscribe" | i18n }} <span class="ar" aria-hidden="true">→</span></button>
     </div>
     <label class="newsletter__consent">
       <input type="checkbox" name="consent" required>
