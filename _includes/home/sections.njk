@@ -21,8 +21,8 @@
       </div>
       <div class="portrait-card reveal">
         <div class="portrait"><div class="portrait__inner"><div class="portrait__img">
-          <img src="/img/andreas-lottes-256.png" srcset="/img/andreas-lottes-256.png 256w, /img/andreas-lottes.png 800w"
-               sizes="(max-width: 760px) 180px, 300px" width="256" height="256" alt="{{ h.portraitAlt }}" fetchpriority="high">
+          <img src="/img/andreas-lottes-portrait-320.jpg" srcset="/img/andreas-lottes-portrait-320.jpg 320w, /img/andreas-lottes-portrait.jpg 640w"
+               sizes="(max-width: 760px) 180px, 300px" width="320" height="400" alt="{{ h.portraitAlt }}" fetchpriority="high">
         </div></div></div>
         {% if featuredPost %}
           <a class="now" href="{{ featuredPost.url }}">
@@ -92,7 +92,7 @@
     <div class="about">
       <div class="panel reveal">
         <div class="about__who">
-          <span class="avatar"><img src="/img/andreas-lottes-256.png" alt="" width="56" height="56" loading="lazy"></span>
+          <span class="avatar"><img src="/img/andreas-lottes-avatar-256.jpg" alt="" width="56" height="56" loading="lazy"></span>
           <div><b>{{ metadata.author.name }}</b><span class="meta">{{ h.aboutRole }}</span></div>
         </div>
         {% for p in h.about %}<p class="text">{{ p }}</p>{% endfor %}
