@@ -32,16 +32,6 @@
         {% endif %}
       </div>
     </div>
-
-    <h2 class="visually-hidden">{{ h.statsLabel }}</h2>
-    <ul class="stats reveal">
-      {% for stat in h.stats %}
-        <li class="stat">
-          <span class="stat__n"><span data-count="{{ stat.n }}">{{ stat.n }}</span>{% if stat.suffix %}<small>{{ stat.suffix }}</small>{% endif %}</span>
-          <span class="stat__text">{{ stat.text }}</span>
-        </li>
-      {% endfor %}
-    </ul>
   </div>
 </section>
 

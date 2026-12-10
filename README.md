@@ -96,7 +96,7 @@ der Startseite, aktives Inhaltsverzeichnis, Link kopieren), `search.js` (Such-Ov
 Pagefind, ⌘K / Strg+K), `newsletter.js` (Anmeldeformular auf der Startseite und am Ende jedes
 Blogartikels).
 
-Texte der Startseite liegen in `_data/home.js` (Hero, Kennzahlen, Themen, Über mich) und
+Texte der Startseite liegen in `_data/home.js` (Hero, Themen, Über mich) und
 `_data/spotlight.js` (aSPARK-Abschnitt). Ein Beitrag kann mit `teaser.tiles` im Frontmatter
 eine eigene Grafik für die Hervorhebung als neuester Beitrag mitbringen.
 

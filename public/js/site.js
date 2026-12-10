@@ -1,5 +1,5 @@
 /* Page behaviour for the redesign: sticky header state, mobile drawer,
-   reveal-on-scroll, count-up stats, post list tag chips, the aSPARK gates
+   reveal-on-scroll, post list tag chips, the aSPARK gates
    demo, the active table-of-contents entry and the copy-link button.
    Every part checks for its elements and no-ops without them. */
 (function () {
@@ -62,29 +62,6 @@
         reveals.forEach(function (el, i) {
             el.style.transitionDelay = (i % 3) * 70 + "ms";
             io.observe(el);
-        });
-    }
-
-    /* ---- Count-up stats ---- */
-    if (!reduce && "IntersectionObserver" in window) {
-        var cio = new IntersectionObserver(function (entries) {
-            entries.forEach(function (e) {
-                if (!e.isIntersecting) return;
-                cio.unobserve(e.target);
-                var el = e.target;
-                var end = Number(el.getAttribute("data-count"));
-                var t0 = performance.now();
-                var tick = function (t) {
-                    var p = Math.min((t - t0) / 1100, 1);
-                    el.textContent = Math.round(end * (1 - Math.pow(1 - p, 3)));
-                    if (p < 1) requestAnimationFrame(tick);
-                };
-                tick(t0);
-            });
-        }, { threshold: 0.6 });
-        $$("[data-count]").forEach(function (el) {
-            el.textContent = "0";
-            cio.observe(el);
         });
     }
 

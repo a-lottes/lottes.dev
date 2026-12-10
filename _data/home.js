@@ -2,17 +2,10 @@
 // from the collections; only the prose lives here.
 module.exports = {
     de: {
-        eyebrow: "Agentic AI · Delivery · Governance",
-        lead: "25 Jahre Softwareentwicklung, zuletzt als Führungskraft von Delivery-Teams mit bis zu 35 Menschen. Meine Teams setzen agentische Software für große Unternehmen um – Delivery, die deterministisch, auditierbar und bereit für echte Nutzer ist.",
+        eyebrow: "Automotive · Agentic AI · Governance",
+        lead: "Ich bringe agentische KI zu Zulieferern und Importeuren der Automobilindustrie – in echte Abläufe statt in Präsentationen. Seit 1996 in der Softwareentwicklung, seit Jahren in Automotive, Fertigung und Logistik: deterministisch, auditierbar und bereit für echte Nutzer.",
         actions: {blog: "Zum Blog", about: "Über mich"},
         portraitAlt: "Porträt von Andreas Lottes",
-        statsLabel: "Auf einen Blick",
-        stats: [
-            {n: 25, suffix: "+", text: "Jahre Softwareentwicklung, programmiert seit 1996"},
-            {n: 35, text: "Menschen im größten Delivery-Team, das ich geführt habe"},
-            {n: 3, text: "Branchen: Automotive, Fertigungsindustrie, Logistik"},
-            {n: 5, text: "Open-Source-Produkte in der aSPARK-Familie"},
-        ],
         blogHead: "Neueste Beiträge",
         allPosts: "Alle {n} Beiträge",
         listCount: "Die {n} neuesten Beiträge nach dem Highlight",
@@ -34,17 +27,10 @@ module.exports = {
         aboutMore: "Mehr über mich",
     },
     en: {
-        eyebrow: "Agentic AI · Delivery · Governance",
-        lead: "25 years in software, the last years leading delivery teams of up to 35 people. My teams build agentic software for large enterprises – delivery that is deterministic, auditable and ready for real users.",
+        eyebrow: "Automotive · Agentic AI · Governance",
+        lead: "I bring agentic AI to automotive suppliers and importers – into real operations, not slide decks. Building software since 1996, for years in automotive, manufacturing and logistics: deterministic, auditable and ready for real users.",
         actions: {blog: "Read the blog", about: "About me"},
         portraitAlt: "Portrait of Andreas Lottes",
-        statsLabel: "At a glance",
-        stats: [
-            {n: 25, suffix: "+", text: "years of shipping software, coding since 1996"},
-            {n: 35, text: "people in the largest delivery team I have led"},
-            {n: 3, text: "industries: automotive, manufacturing, logistics"},
-            {n: 5, text: "open-source products in the aSPARK family"},
-        ],
         blogHead: "Latest writing",
         allPosts: "All {n} posts",
         listCount: "Showing the {n} most recent posts after the featured one",
