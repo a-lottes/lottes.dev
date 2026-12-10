@@ -195,5 +195,4 @@ To finish, five steps from invoice checking. Which bucket does each belong in? T
 
 ## Further reading
 
-- **Varick Agents, ["Don't Apply AI"](https://learn.varickagents.com/dont-apply-ai).** A compact lesson on the same question. It gave me the push to sort processes into buckets before talking about models.
 - **[Why the Forward Deployed Engineer role needs to be understood now](/en/blog/why-the-fde-role-matters-now/).** My post on what defines the role.

@@ -195,5 +195,4 @@ Zum Schluss fünf Schritte aus einer Rechnungsprüfung. In welchen Topf gehören
 
 ## Zum Weiterlesen
 
-- **Varick Agents, [„Don't Apply AI“](https://learn.varickagents.com/dont-apply-ai).** Eine kompakte Lerneinheit zur selben Frage. Von dort stammt der Anstoß, Abläufe in Töpfe zu sortieren, bevor man über Modelle spricht.
 - **[Warum man die Rolle des Forward Deployed Engineers jetzt verstehen muss](/de/blog/warum-die-fde-rolle-jetzt-zaehlt/).** Mein Beitrag dazu, was die Rolle ausmacht.
