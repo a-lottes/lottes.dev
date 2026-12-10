@@ -4,27 +4,25 @@ layout: layouts/base.njk
 {% if banner %}
   <img class="page-banner" src="{{ banner }}" alt="" width="1983" height="793" fetchpriority="high">
 {% endif %}
-<div class="section--alt">
-  <div class="container">
-    {% if showBreadcrumb %}
-      {% include "components/breadcrumb.njk" %}
+<div class="container">
+  {% if showBreadcrumb %}
+    {% include "components/breadcrumb.njk" %}
+  {% endif %}
+  <header class="page-head{{ " page-head--portrait" if portrait }}">
+    {% if portrait %}
+      <img class="page-head__portrait" src="{{ portrait }}" alt="{{ portraitAlt or title }}"
+           width="800" height="800" loading="eager">
     {% endif %}
-    <div class="section--tight page-head{{ " page-head--portrait" if portrait }}">
-      {% if portrait %}
-        <img class="page-head__portrait" src="{{ portrait }}" alt="{{ portraitAlt or title }}"
-             width="800" height="800" loading="eager">
+    <div class="page-head__text">
+      <h1 class="h1">{{ title }}</h1>
+      {% if description %}
+        <p class="lead">{{ description }}</p>
       {% endif %}
-      <div class="page-head__text">
-        <h1>{{ title }}</h1>
-        {% if description %}
-          <p class="lead">{{ description }}</p>
-        {% endif %}
-      </div>
     </div>
-  </div>
+  </header>
 </div>
 {# `wide` opts out of the measured prose column for card grids (blog, tags). #}
-<div class="container section" data-pagefind-body>
+<div class="container page-body" data-pagefind-body>
   <div class="{{ "" if wide else "prose" }}">
     {{ content | safe }}
   </div>

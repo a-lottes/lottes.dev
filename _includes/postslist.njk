@@ -1,20 +1,5 @@
-<ul class="grid" data-pagefind-ignore>
-  {% asyncAll post in postslist %}
-  <li>
-    {% from "components/component.njk" import component with context %}
-    {{ component("card", {
-      url: post.url,
-      title: post.data.title,
-      description: post.data.description | safe,
-      tags: post.data.tags,
-      date: post.date,
-      readingTime: post.templateContent | readingTime,
-      badges: post.data.badges,
-      image: post.data.image and not postslistNoImage and {
-        path: post.data.image.path | resolvePath(post),
-        alt: post.data.image.alt
-      }
-    }) }}
-  </li>
-  {% endall %}
+<ul class="posts" data-pagefind-ignore>
+  {% for post in postslist %}
+    {% include "post-row.njk" %}
+  {% endfor %}
 </ul>

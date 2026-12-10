@@ -21,9 +21,8 @@ module.exports = function (eleventyConfig) {
     // For example, `./public/css/` ends up in `_site/css/`
     eleventyConfig.addPassthroughCopy({
         "./public/": "/",
-        "./node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2": "/fonts/inter-latin-wght-normal.woff2",
-        "./node_modules/@fontsource-variable/source-serif-4/files/source-serif-4-latin-wght-normal.woff2": "/fonts/source-serif-4-latin-wght-normal.woff2",
-        "./node_modules/@fontsource-variable/source-serif-4/files/source-serif-4-latin-wght-italic.woff2": "/fonts/source-serif-4-latin-wght-italic.woff2"
+        "./node_modules/@fontsource-variable/geist/files/geist-latin-wght-normal.woff2": "/fonts/geist-latin-wght-normal.woff2",
+        "./node_modules/@fontsource-variable/geist-mono/files/geist-mono-latin-wght-normal.woff2": "/fonts/geist-mono-latin-wght-normal.woff2"
     });
 
     // Run Eleventy when these files change:
@@ -123,6 +122,13 @@ module.exports = function (eleventyConfig) {
     // Drop the first `n` elements of an array (complements the built-in `first`).
     eleventyConfig.addFilter("after", (array, n = 1) => {
         return Array.isArray(array) ? array.slice(n) : array;
+    });
+
+    // Count occurrences: ["a", "b", "a"] -> {a: 2, b: 1}, most frequent first.
+    eleventyConfig.addFilter("countBy", (array = []) => {
+        const counts = {};
+        (array || []).forEach(item => counts[item] = (counts[item] || 0) + 1);
+        return Object.fromEntries(Object.entries(counts).sort((a, b) => b[1] - a[1]));
     });
 
     // Estimated reading time in whole minutes (~200 words/min).

@@ -7,8 +7,8 @@
 
   <meta name="description" content="{{ description or ("site_description" | i18n) }}">
 {% include "templates/head-meta.njk" %}
-  <meta name="theme-color" content="#fdfdfc" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0b0b10" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#e9eaec" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1c1e22" media="(prefers-color-scheme: dark)">
   <link rel="apple-touch-icon" href="/img/logo_lottes_alt.png">
   <link rel="icon" href="/img/logo_claim.svg" type="image/svg+xml">
   <link rel="icon" href="/img/logo_lottes_alt.png" type="image/png">
@@ -17,8 +17,7 @@
   <link rel="alternate" href="/feed/feed.xml" type="application/atom+xml" title="{{ metadata.title }}">
   <link rel="alternate" href="/feed/feed.json" type="application/json" title="{{ metadata.title }}">
 
-  <link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/fonts/source-serif-4-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 
   {%- css %}{% include "public/css/tokens.css" %}{% endcss %}
   {%- css %}{% include "public/css/fonts.css" %}{% endcss %}
@@ -35,7 +34,7 @@
 
   <title>{% if title and title != metadata.title %}{{ title }} · {{ metadata.title }}{% else %}{{ metadata.title }}{% endif %}</title>
 </head>
-<body id="top">
+<body id="top"{% if bodyClass %} class="{{ bodyClass }}"{% endif %}>
 {% getBundle "js", "top" %}
 
 <a class="skip-link" href="#content">{{ "skip_to_content" | i18n }}</a>
@@ -55,6 +54,8 @@
       // Apply an explicit theme choice before first paint. Visitors on the
       // system default need nothing here: the CSS media query covers them.
       (function () {
+          // Lets CSS hold back reveal animations only when JS can undo them.
+          document.documentElement.classList.add('js');
           try {
               var scheme = localStorage.getItem('scheme');
               if (scheme === 'dark' || scheme === 'light') {
@@ -69,6 +70,7 @@
 <script src="/js/theme.js" defer></script>
 <script src="/js/article.js" defer></script>
 <script src="/js/newsletter.js" defer></script>
-{% if heroCanvas %}<script src="/js/network.js" defer></script>{% endif %}
+<script src="/js/site.js" defer></script>
+<script src="/js/search.js" defer></script>
 </body>
 </html>

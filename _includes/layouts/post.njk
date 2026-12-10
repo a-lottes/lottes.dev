@@ -1,52 +1,69 @@
 ---
 layout: layouts/base.njk
 ---
-<div class="container container--reading">
-  {% if showBreadcrumb %}
-    {% include "components/breadcrumb.njk" %}
-  {% endif %}
+{% from "components/icon.njk" import icon %}
+{% set postTags = tags | filterTagList %}
+{% set tocItems = content | toc %}
+{% set tocTop = [] %}
+{% for item in tocItems %}{% if item.level == 2 %}{% set tocTop = (tocTop.push(item), tocTop) %}{% endif %}{% endfor %}
+<div class="container">
+  <p class="article-back"><a class="more" href="/{{ page.lang }}/blog/"><span class="ar ar--back" aria-hidden="true">←</span> {{ "all_posts" | i18n }}</a></p>
 
-  <article class="section" data-pagefind-body>
-    <header class="post-header">
-      {% include "components/taggroup.njk" %}
-      <h1>{{ title }}</h1>
-      <p class="post-header__meta">
-        {{ "published_on" | i18n }}
-        <time datetime="{{ page.date | htmlDateString }}">{{ page.date | readableDate }}</time>
-        <span class="meta-sep">{{ content | readingTime }} {{ "min_read" | i18n }}</span>
-      </p>
-      {% include "templates/share.njk" %}
+  <article data-pagefind-body>
+    <header class="article-head">
+      <div class="post-meta" data-pagefind-ignore>
+        <time class="meta" datetime="{{ page.date | htmlDateString }}">{{ page.date | readableDate("dd LLL yyyy") }}</time>
+        <span class="post-meta__sep" aria-hidden="true"></span>
+        <span class="meta">{{ content | readingTime }} {{ "min_read" | i18n }}</span>
+        <span data-pagefind-ignore>{% for tag in postTags %}<a class="tag" href="{{ "/blog/tags/" | locale_url }}{{ tag | slugify }}/">{{ tag }}</a> {% endfor %}</span>
+      </div>
+      <h1 class="h1 article-head__title">{{ title }}</h1>
+      {% if description %}<p class="lead article-head__lead">{{ description | safe }}</p>{% endif %}
+      <div class="byline" data-pagefind-ignore>
+        <span class="avatar"><img src="/img/andreas-lottes-256.png" alt="" width="44" height="44"></span>
+        <div><b>{{ metadata.author.name }}</b><span class="meta">{{ "author_role" | i18n }}</span></div>
+      </div>
     </header>
 
-    {% if image %}
-      {% imageContent image.path, image.alt %}
-    {% endif %}
-
-    <div class="prose">
-      {% set tocItems = content | toc %}
-      {% if tocItems.length >= 3 %}
-        <details class="toc" open>
-          <summary>{{ "contents" | i18n }}</summary>
-          <ul class="toc__list">
-            {% for item in tocItems %}
-              <li class="{{ "toc__sub" if item.level == 3 }}">
-                <a href="#{{ item.id }}">{{ item.text }}</a>
-              </li>
+    <div class="article-grid{{ " article-grid--no-toc" if tocTop.length < 3 }}">
+      <aside class="article-aside" aria-label="{{ "contents" | i18n }}" data-pagefind-ignore>
+        {% if tocTop.length >= 3 %}
+          <span class="label">{{ "contents" | i18n }}</span>
+          <ol class="toc" data-toc>
+            {% for item in tocTop %}
+              <li><a href="#{{ item.id }}">{{ item.text }}</a></li>
             {% endfor %}
-          </ul>
-        </details>
-      {% endif %}
-      {{ content | safe }}
+          </ol>
+        {% endif %}
+        {% include "templates/share.njk" %}
+      </aside>
+
+      <div class="prose">
+        {% if image %}
+          {% imageContent image.path, image.alt %}
+        {% endif %}
+        {{ content | safe }}
+      </div>
     </div>
   </article>
 
-  {% set variant = "post" %}
-  {% include "components/newsletter-signup.njk" %}
+  <div class="article-end">
+    {% if postTags | length %}
+      <ul class="cluster taggroup" data-pagefind-ignore>
+        {% for tag in postTags %}<li><a class="tag" href="{{ "/blog/tags/" | locale_url }}{{ tag | slugify }}/">{{ tag }}</a></li>{% endfor %}
+      </ul>
+    {% endif %}
+    <div class="author-box" data-pagefind-ignore>
+      <span class="avatar"><img src="/img/andreas-lottes-256.png" alt="" width="64" height="64" loading="lazy"></span>
+      <div><b>{{ metadata.author.name }}</b><p>{{ "author_bio" | i18n }}</p></div>
+    </div>
 
-  {% if collections.posts %}
-    {% set currentPosts = collections.posts %}
-    {% include "previousnextlinks.njk" %}
-  {% endif %}
+    {% if collections.posts %}
+      {% set currentPosts = collections.posts %}
+      {% include "previousnextlinks.njk" %}
+    {% endif %}
 
-  <p class="section--tight">{% include "components/back_to_top.njk" %}</p>
+    {% set variant = "post" %}
+    {% include "components/newsletter-signup.njk" %}
+  </div>
 </div>
