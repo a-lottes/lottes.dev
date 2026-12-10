@@ -20,7 +20,7 @@ layout: layouts/base.njk
       <h1 class="h1 article-head__title">{{ title }}</h1>
       {% if description %}<p class="lead article-head__lead">{{ description | safe }}</p>{% endif %}
       <div class="byline" data-pagefind-ignore>
-        <span class="avatar"><img src="/img/andreas-lottes-256.png" alt="" width="44" height="44"></span>
+        <span class="avatar"><img src="/img/andreas-lottes-avatar-256.jpg" alt="" width="44" height="44"></span>
         <div><b>{{ metadata.author.name }}</b><span class="meta">{{ "author_role" | i18n }}</span></div>
       </div>
     </header>
@@ -54,7 +54,7 @@ layout: layouts/base.njk
       </ul>
     {% endif %}
     <div class="author-box" data-pagefind-ignore>
-      <span class="avatar"><img src="/img/andreas-lottes-256.png" alt="" width="64" height="64" loading="lazy"></span>
+      <span class="avatar"><img src="/img/andreas-lottes-avatar-256.jpg" alt="" width="64" height="64" loading="lazy"></span>
       <div><b>{{ metadata.author.name }}</b><p>{{ "author_bio" | i18n }}</p></div>
     </div>
 
